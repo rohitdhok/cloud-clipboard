@@ -6,7 +6,7 @@ Create a clipboard, receive a code, and retrieve your text from another device â
 
 ## Live Demo
 
-- **Frontend:** [cloudclipboard-pi.vercel.app]
+- **Frontend:** [https://cloudclipboard-pi.vercel.app]
 - **Backend API:** [https://cloud-clipboard-api-yvs6.onrender.com/api]
 
 ## Features
