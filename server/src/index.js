@@ -13,6 +13,6 @@ app.use(cors());
 app.use("/api", healthRoutes)
 app.use("/api", clipboardRoutes)
 
-app.listen(PORT, () => {
-    console.log("listening")
-})
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server listening on port ${PORT}`);
+});
