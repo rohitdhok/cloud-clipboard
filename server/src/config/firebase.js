@@ -1,11 +1,26 @@
-import { initializeApp, cert } from "firebase-admin/app";
+import { initializeApp, cert, getApp, getApps } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
-import serviceAccount from "../../credentials/serviceAccountKey.json" with {type: "json"};
+import { readFileSync } from "node:fs";
 
-const admin = initializeApp({
-    credential: cert(serviceAccount)
-});
+let serviceAccount;
 
-const db = getFirestore()
+if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+    serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+} else {
+    serviceAccount = JSON.parse(
+        readFileSync(
+            new URL("../../credentials/serviceAccountKey.json", import.meta.url),
+            "utf8"
+        )
+    );
+}
 
-export {db}
+const admin = getApps().length
+    ? getApp()
+    : initializeApp({
+        credential: cert(serviceAccount)
+    });
+
+const db = getFirestore(admin);
+
+export { db };
